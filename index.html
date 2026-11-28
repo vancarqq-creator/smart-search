@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Умный поиск — прототип для Softline Store</title>
+<style>
+  :root{--bg:#f5f6f8;--card:#fff;--tx:#1a1d23;--mut:#6b7280;--ac:#e4002b;--line:#e5e7eb;--ok:#0a7d3b;--warn:#b45309}
+  @media (prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--tx:#e8eaed;--mut:#9aa0a6;--line:#2c3038;--ok:#4ade80;--warn:#fbbf24}}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,Segoe UI,Roboto,sans-serif}
+  main{max-width:860px;margin:0 auto;padding:24px 16px 48px}
+  h1{font-size:22px;margin:0 0 4px} .sub{color:var(--mut);margin:0 0 16px;font-size:14px}
+  .box{position:relative}
+  input{width:100%;padding:14px 16px;font-size:17px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--tx);outline:none}
+  input:focus{border-color:var(--ac)}
+  #sug{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px #0002;z-index:5;overflow:hidden}
+  #sug div{padding:10px 16px;cursor:pointer;display:flex;justify-content:space-between;gap:8px} #sug div:hover,#sug .on{background:var(--bg)}
+  #sug small{color:var(--mut)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+  .chips button{border:1px solid var(--line);background:var(--card);color:var(--tx);padding:6px 12px;border-radius:99px;cursor:pointer;font-size:14px}
+  .chips button:hover{border-color:var(--ac)}
+  .note{background:var(--card);border-left:4px solid var(--warn);padding:10px 14px;border-radius:8px;margin:12px 0;font-size:14px}
+  .interp{color:var(--mut);font-size:13px;margin:8px 0}
+  h2{font-size:16px;margin:24px 0 8px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;display:flex;justify-content:space-between;gap:16px}
+  .card a{color:var(--tx);font-weight:600;text-decoration:none} .card a:hover{color:var(--ac)}
+  .meta{color:var(--mut);font-size:13px;margin-top:2px}
+  .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--bg);color:var(--mut);margin-right:6px}
+  .promo{color:var(--ok);font-size:13px;margin-top:4px;font-weight:600} .cmp{color:var(--ok);font-size:13px}
+  .price{text-align:right;white-space:nowrap;font-weight:700}
+  footer{color:var(--mut);font-size:12px;margin-top:32px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Умный поиск по каталогу</h1>
+  <p class="sub">Понимает смысл запроса, жаргон и опечатки · подсказки при вводе · «часто покупают вместе»</p>
+  <div class="box">
+    <input id="q" placeholder="Например: сервер, антивирь, астра линукс, мдаемон…" autocomplete="off" autofocus>
+    <div id="sug" hidden></div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div id="out"></div>
+  <footer>Прототип хакатона «ИИкузница». Каталог — демонстрационный (цены и акции условные); в боевом режиме подгружается фид через <code>build_catalog.py</code>.</footer>
+</main>
+<script src="catalog.js"></script>
+<script src="search.js"></script>
+<script>
+const idx = SmartSearch.index(window.CATALOG);
+const $ = id => document.getElementById(id);
+const rub = n => n ? Number(n).toLocaleString("ru-RU") + " ₽" : "";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const TYPE = {hardware:"Оборудование", software:"ПО", service:"Услуга"};
+
+function card(p, reason){
+  const cmp = p.competitor_price > p.price && p.price ? `<div class="cmp">Выгоднее конкурента на ${Math.round((1 - p.price / p.competitor_price) * 100)}% (у конкурента ${rub(p.competitor_price)})</div>` : "";
+  const title = p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>` : `<a>${esc(p.name)}</a>`;
+  return `<div class="card"><div>${title}
+    <div class="meta"><span class="tag">${TYPE[p.type]||p.type}</span>${esc(p.vendor)} · ${esc(p.category)}${reason && reason !== "найдено" ? ` · <i>${reason}</i>` : ""}</div>
+    ${p.promo ? `<div class="promo">🏷 ${esc(p.promo)}</div>` : ""}${cmp}</div>
+    <div class="price">${rub(p.price)}</div></div>`;
+}
+function run(q){
+  const out = $("out"); $("sug").hidden = true;
+  if(!q.trim()){ out.innerHTML = ""; return; }
+  const r = SmartSearch.search(idx, q);
+  out.innerHTML =
+    `<div class="interp">Понято как: «${esc(r.interpreted)}» · найдено позиций: ${r.results.length}</div>` +
+    r.notes.map(n => `<div class="note">${esc(n)}</div>`).join("") +
+    `<h2>${r.found ? "Результаты" : "Альтернативы"}</h2>` + r.results.map(x => card(x.p, x.reason)).join("") +
+    (r.upsell.length ? `<h2>Часто покупают вместе</h2>` + r.upsell.map(p => card(p)).join("") : "");
+}
+let on = -1, sugList = [];
+$("q").addEventListener("input", e => {
+  sugList = SmartSearch.suggest(idx, e.target.value); on = -1;
+  $("sug").hidden = !sugList.length;
+  $("sug").innerHTML = sugList.map((p, i) => `<div data-i="${i}">${esc(p.name)}<small>${esc(p.category)}</small></div>`).join("");
+});
+$("sug").addEventListener("mousedown", e => { const d = e.target.closest("div[data-i]"); if(d){ $("q").value = sugList[+d.dataset.i].name; run($("q").value);} });
+$("q").addEventListener("keydown", e => {
+  if(e.key === "ArrowDown" || e.key === "ArrowUp"){ on = Math.max(-1, Math.min(sugList.length - 1, on + (e.key === "ArrowDown" ? 1 : -1)));
+    [...$("sug").children].forEach((c, i) => c.classList.toggle("on", i === on)); e.preventDefault(); }
+  if(e.key === "Enter"){ if(on >= 0) $("q").value = sugList[on].name; run($("q").value); }
+});
+$("q").addEventListener("blur", () => setTimeout(() => $("sug").hidden = true, 150));
+$("chips").innerHTML = ["сервер","антивирь","астра линукс","мдаемон","винда","кибербекап","офис","Astra Linux","ыукмук"].map(s => `<button>${s}</button>`).join("");
+$("chips").addEventListener("click", e => { if(e.target.tagName === "BUTTON"){ $("q").value = e.target.textContent; run($("q").value); } });
+</script>
+</body>
+</html>
