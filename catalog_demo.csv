@@ -1,0 +1,41 @@
+id,name,vendor,category,type,url,price,promo,competitor_price,popularity,keywords,bundle
+astra-se,Astra Linux Special Edition,Astra Linux,Операционные системы,software,https://store.softline.ru/astralinux/astra-linux-special-edition/,14900,Акция: -10% при покупке вместе с СЗИ,16500,0.9,астра линукс;астра;astra;отечественная ос;российская операционная система;linux;импортозамещение,secret-net;cyber-backup;kripto-csp;kes
+astra-ce,Astra Linux Common Edition,Astra Linux,Операционные системы,software,,0,,,0.5,астра линукс common;astra;отечественная ос;linux,
+alt-server,ALT Server,Базальт СПО,Операционные системы,software,,12000,,,0.4,альт сервер;alt linux;отечественная ос;серверная ос;linux,
+redos,РЕД ОС,РЕД СОФТ,Операционные системы,software,,9800,,,0.4,ред ос;redos;отечественная ос;linux,
+win11pro,Microsoft Windows 11 Pro,Microsoft,Операционные системы,software,,14500,,15900,0.8,винда;виндовс;windows;операционная система;win 11,kes;cyber-backup
+winserver,Microsoft Windows Server 2022 Standard,Microsoft,Операционные системы,software,,68000,,,0.6,windows server;виндовс сервер;по для сервера;серверная ос;лицензия на сервер;сервер,cyber-backup;kes;veeam
+office-hb-2024,Microsoft Office для дома и бизнеса 2024,Microsoft,Офисное ПО,software,https://store.softline.ru/microsoft/microsoft-office-dlya-doma-i-biznesa-2024/,38900,,41900,0.9,офис;ворд;эксель;word;excel;powerpoint;office;майкрософт офис,kaspersky-sos;m365-business
+m365-family,Microsoft 365 для семьи,Microsoft,Офисное ПО,software,https://store.softline.ru/microsoft/microsoft-365-for-family/,5990,Акция: 12 месяцев по цене 10,,0.95,365;офис 365;microsoft 365;office 365;подписка;ms365;офис,kaspersky-sos
+m365-business,Microsoft 365 Business Standard,Microsoft,Офисное ПО,software,,1650,,,0.7,365;офис 365;microsoft 365 для бизнеса;подписка;teams;офис,kaspersky-sos;cyber-backup
+myoffice,МойОфис Стандартный,Новые облачные технологии,Офисное ПО,software,,4200,,,0.5,мой офис;myoffice;отечественный офис;офис;импортозамещение,
+r7office,Р7-Офис Профессиональный,Р7,Офисное ПО,software,,5100,,,0.5,р7 офис;r7;отечественный офис;офис;импортозамещение,
+kaspersky-sos,Kaspersky Small Office Security,Kaspersky,Антивирусы и ИБ,software,https://store.softline.ru/kaspersky/kaspersky-small-office-security/,9900,Акция: -15% на 2 года,11500,0.85,касперский;kaspersky;антивирус;антивирь;small office;защита малого бизнеса,cyber-backup;kripto-csp
+kes,Kaspersky Endpoint Security для бизнеса,Kaspersky,Антивирусы и ИБ,software,,1900,,2100,0.8,касперский;kaspersky;антивирус;антивирь;защита рабочих станций;edr,cyber-backup;secret-net
+drweb,Dr.Web Desktop Security Suite,Доктор Веб,Антивирусы и ИБ,software,,1500,,,0.6,доктор веб;drweb;антивирус;антивирь,cyber-backup
+eset,ESET Endpoint Security,ESET,Антивирусы и ИБ,software,,1700,,,0.5,эсет;eset;антивирус;антивирь;nod32,
+maxpatrol-epp,MaxPatrol Endpoint Protection Platform,Positive Technologies,Антивирусы и ИБ,software,https://store.softline.ru/positive-technologies/maxpatrol-endpoint-protection-platform/,3500,,,0.6,макс патрол;maxpatrol;edr;защита рабочих станций;позитив технолоджис,eshelon-vs;secret-net
+eshelon-vs,Эшелон Сканер-ВС,НПО Эшелон,Антивирусы и ИБ,software,https://store.softline.ru/npo-echelon/eshelon-skaner-vs/,120000,,,0.5,сканер вс;сканер уязвимостей;фстэк;эшелон;анализ защищенности,secret-net;maxpatrol-epp
+secret-net,Secret Net Studio,Код Безопасности,Антивирусы и ИБ,software,,6500,,,0.6,секрет нет;сзи;защита от нсд;фстэк;защита информации,astra-se;kes
+kripto-csp,КриптоПро CSP 5.0,КРИПТО-ПРО,СКЗИ и ЭП,software,https://store.softline.ru/kripto-pro/cryptopro-csp/,2700,,,0.9,крипто про;криптопро;cryptopro;csp;эп;электронная подпись;скзи;сертификат,rutoken
+rutoken,Рутокен ЭЦП 3.0,Актив,СКЗИ и ЭП,hardware,,2900,,,0.7,рутокен;rutoken;токен;электронная подпись;эцп;эп;флешка для подписи,kripto-csp
+cyber-backup,Кибер Бэкап,Киберпротект,Резервное копирование,software,https://store.softline.ru/cyberprotect/?filter%5Bcategory%5D%5B%5D=1033,12000,Акция: пробный период 30 дней,,0.8,кибер бэкап;кибербэкап;cyber backup;резервное копирование;бэкап;backup;бекап,kes;astra-se
+veeam,Veeam Backup & Replication,Veeam,Резервное копирование,software,,38000,,,0.6,веам;veeam;бэкап;backup;резервное копирование;репликация,zvirt
+acronis,Acronis Cyber Protect,Acronis,Резервное копирование,software,,7800,,,0.6,акронис;acronis;бэкап;backup;резервное копирование,
+anydesk,AnyDesk,AnyDesk,Удалённый доступ,software,https://store.softline.ru/anydesk/anydesk/,2900,,,0.8,анидеск;энидеск;эникей;удалённый доступ;удаленка;удалённый рабочий стол;remote desktop,kes
+rudesktop,RuDesktop,Рудесктоп,Удалённый доступ,software,,2400,,,0.5,рудесктоп;удалённый доступ;удаленка;удалённый рабочий стол;аналог anydesk;аналог тимвьювер,
+dell-r760,Dell PowerEdge R760,Dell,Серверы (оборудование),hardware,,520000,,,0.7,сервер;серверное оборудование;стоечный сервер;rack;poweredge;делл,winserver;veeam;cyber-backup
+hpe-dl380,HPE ProLiant DL380 Gen11,HPE,Серверы (оборудование),hardware,,580000,Акция: рассрочка 0%,610000,0.7,сервер;серверное оборудование;стоечный сервер;rack;proliant;хпе,winserver;veeam;cyber-backup
+lenovo-sr650,Lenovo ThinkSystem SR650 V3,Lenovo,Серверы (оборудование),hardware,,495000,,,0.6,сервер;серверное оборудование;стоечный сервер;rack;леново;thinksystem,winserver;veeam
+yadro-vegman,YADRO VEGMAN R220,YADRO,Серверы (оборудование),hardware,,450000,,,0.6,сервер;серверное оборудование;отечественный сервер;ядро;импортозамещение,astra-se;secret-net
+aquarius-t50,Аквариус T50 D224LF,Аквариус,Серверы (оборудование),hardware,,310000,,,0.5,сервер;серверное оборудование;отечественный сервер;аквариус,astra-se;alt-server
+yadro-tatlin,YADRO TATLIN.UNIFIED СХД,YADRO,Серверы (оборудование),hardware,,1200000,,,0.4,схд;система хранения данных;хранилище;ядро;татлин,veeam;cyber-backup
+zvirt,zVirt,Orion soft,Виртуализация,software,,25000,,,0.6,звирт;виртуализация;аналог vmware;vmware;гипервизор,cyber-backup;dell-r760
+vmmanager,VMmanager,ISPsystem,Виртуализация,software,,9000,,,0.4,вмменеджер;виртуализация;аналог vmware;гипервизор,
+postgres-pro,Postgres Pro Standard,Postgres Professional,СУБД,software,,48000,,,0.6,постгрес;postgres;субд;база данных;postgresql,astra-se;cyber-backup
+mssql,Microsoft SQL Server 2022 Standard,Microsoft,СУБД,software,,230000,,,0.5,sql;ms sql;субд;база данных;mssql,winserver;cyber-backup
+mdaemon,MDaemon Email Server,MDaemon Technologies,Почтовые серверы,software,,15000,,,0.4,мдаемон;mdaemon;почтовый сервер;почта;email server,kes;cyber-backup
+exchange,Microsoft Exchange Server 2019 Standard,Microsoft,Почтовые серверы,software,,48000,,,0.5,exchange;эксчейндж;почтовый сервер;почта;email server,winserver;kes
+1c-buh,1С:Бухгалтерия 8 базовая,1С,Бухгалтерия и 1С,software,,6900,,,0.9,1с;1c;бухгалтерия;бух;учёт,1c-doc;kripto-csp
+1c-doc,1С:Документооборот 8 базовая,1С,Бухгалтерия и 1С,software,,9000,,,0.4,1с;1c;документооборот;эдо,kripto-csp
+webinar-mts,Вебинары Softline и партнёров (в т.ч. МТС),Softline,Вебинары и обучение,service,https://store.softline.ru/webinar/,0,,,0.3,мтс;mts;вебинар;обучение;мероприятия,
